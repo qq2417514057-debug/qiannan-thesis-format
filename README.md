@@ -74,18 +74,18 @@ cp -r .agents/skills/qiannan-thesis-format ~/.gemini/config/skills/
 
 ### 1. 生成空白合规模板
 
-```powershell
 python .agents\skills\qiannan-thesis-format\scripts\make_template.py `
   -o 论文.docx `
   --mode humanities `
-  --title "企业盈利能力分析——以建新股份公司为例" `
-  --en-title "Profitability Analysis of Enterprises: A Case Study of Jianxin" `
+  --title "论文题目" `
+  --en-title "Thesis Title" `
   --college 经济管理学院 --grade 2027届 `
-  --major 财务管理 --en-major Financial Management `
-  --class-name 财管2301班 `
-  --author 方浩珉 --en-author FANG Haomin --student-id 2023123456 `
+  --major "你的专业" --en-major "Your Major" `
+  --class-name "你的班级" `
+  --author 李四 --en-author LI Si --student-id 2023123456 `
   --advisor 张三 --en-advisor ZHANG San --advisor-title 副教授 `
   --date "2027 年 5 月 20 日"
+
 ```
 
 `--mode` 只有两个值：
