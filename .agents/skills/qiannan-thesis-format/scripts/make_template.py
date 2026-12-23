@@ -558,14 +558,21 @@ def set_table_borders_three_line(table) -> None:
             set_cell_borders(cell, **b)
 
 
+def format_caption(kind: str, number: str, title: str) -> str:
+    """拼接规范图名/表名：图/表与编号紧排，编号与题名之间保留 1 个中文全角空格。"""
+    return f"{kind.strip()}{number.strip()}\u3000{title.strip()}"
+
+
 def add_three_line_table(
     doc: Document,
-    caption: str,
+    number: str,
+    title: str,
     headers: Sequence[str],
     rows_data: Sequence[Sequence[str]],
     col_widths_cm: Sequence[float] | None = None,
 ) -> None:
-    """写入规范表名（在表上，黑体五号居中）与标准三线表（行高固定 0.8cm，五号居中）。"""
+    """写入规范表名（在表上，黑体五号居中，表X.Y<全角空格>题名）与标准三线表（行高固定 0.8cm，五号居中）。"""
+    caption = format_caption("表", number, title)
     cap = doc.add_paragraph()
     set_para_format(
         cap,
@@ -619,8 +626,9 @@ def add_three_line_table(
     set_para_format(spacer, align=WD_ALIGN_PARAGRAPH.LEFT, line_spacing=1.0)
 
 
-def add_sample_figure(doc: Document, caption: str) -> None:
-    """写入居中插图（嵌入型，与上文留一空行）与表下黑体五号居中图名（段后 1 行）。"""
+def add_sample_figure(doc: Document, number: str, title: str) -> None:
+    """写入居中插图（嵌入型，与上文留一空行）与图下黑体五号居中图名（图X.Y<全角空格>题名，段后 1 行）。"""
+    caption = format_caption("图", number, title)
     fig_p = doc.add_paragraph()
     set_para_format(
         fig_p,
@@ -1077,25 +1085,26 @@ def build_main_body_and_back_matter(doc: Document, mode: str) -> None:
     add_body_paragraph(
         doc,
         [
-            ("本研究遵循“理论建构—数据治理—权重测算—实证检验—政策建议”的闭环研究逻辑，具体研究技术路线如图 2.1 所示", False),
+            ("本研究遵循“理论建构—数据治理—权重测算—实证检验—政策建议”的闭环研究逻辑，具体研究技术路线如图2.1所示", False),
             ("[10]", True),
             ("。", False),
         ],
     )
-    add_sample_figure(doc, "图 2.1　区域经济高质量发展评价总体研究框架")
+    add_sample_figure(doc, "2.1", "区域经济高质量发展评价总体研究框架")
 
     add_heading_paragraph(doc, 2, "2.2　指标权重与模型设定" if is_sci else "（二）指标权重与模型设定")
     add_body_paragraph(
         doc,
         [
-            ("依据科学性、系统性与数据可得性原则，本文选取五个一级维度构建综合评价体系，各维度权重与指标方向如表 2.1 所示", False),
+            ("依据科学性、系统性与数据可得性原则，本文选取五个一级维度构建综合评价体系，各维度权重与指标方向如表2.1所示", False),
             ("[11,12]", True),
             ("。", False),
         ],
     )
     add_three_line_table(
         doc,
-        caption="表 2.1　区域经济高质量发展评价一级维度与权重分布",
+        number="2.1",
+        title="区域经济高质量发展评价一级维度与权重分布",
         headers=["一级维度", "核心表征指标", "指标方向", "权重占比"],
         rows_data=[
             ["创新驱动", "R&D 经费投入强度、万人专利授权量", "正向", "0.26"],

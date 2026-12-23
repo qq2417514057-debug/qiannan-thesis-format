@@ -753,6 +753,10 @@ class ThesisChecker:
                     se = self._check_caption_style(obj, f"图名「{txt[:14]}」")
                     if se:
                         fig_errs.append(se)
+                    if re.match(r"^图\s+(\d+\.\d+|[A-Z]\d+)", txt):
+                        fig_errs.append(f"图名「{txt[:14]}」的「图」与编号之间不得有空格，应紧排（如 图2.1　题名）")
+                    elif not re.match(r"^图(\d+\.\d+|[A-Z]\d+)\u3000\S", txt):
+                        fig_errs.append(f"图名「{txt[:14]}」编号与题名之间须保留 1 个中文全角空格（如 图2.1　题名）")
                     # 检查图名是否在图下（向上紧邻块应含图；若向下紧邻块含图则判错）
                     prev_has_fig = i > 0 and blocks[i - 1][0] == "p" and self._paragraph_has_drawing(blocks[i - 1][1])
                     next_has_fig = i + 1 < len(blocks) and blocks[i + 1][0] == "p" and self._paragraph_has_drawing(blocks[i + 1][1])
@@ -763,6 +767,10 @@ class ThesisChecker:
                     se = self._check_caption_style(obj, f"表名「{txt[:14]}」")
                     if se:
                         tbl_cap_errs.append(se)
+                    if re.match(r"^表\s+(\d+\.\d+|[A-Z]\d+)", txt):
+                        tbl_cap_errs.append(f"表名「{txt[:14]}」的「表」与编号之间不得有空格，应紧排（如 表2.1　题名）")
+                    elif not re.match(r"^表(\d+\.\d+|[A-Z]\d+)\u3000\S", txt):
+                        tbl_cap_errs.append(f"表名「{txt[:14]}」编号与题名之间须保留 1 个中文全角空格（如 表2.1　题名）")
                     # 检查表名是否在表上（向下紧邻块应为表格）
                     next_is_tbl = i + 1 < len(blocks) and blocks[i + 1][0] == "tbl"
                     prev_is_tbl = i > 0 and blocks[i - 1][0] == "tbl"
@@ -776,21 +784,21 @@ class ThesisChecker:
 
         # 图名结果
         if not fig_caps:
-            self.warn(cat, "插图与图名", "正文第3节未检测到「图 X.Y」编号图名（若论文无插图可忽略）")
+            self.warn(cat, "插图与图名", "正文第3节未检测到「图X.Y」编号图名（若论文无插图可忽略）")
         elif fig_errs:
             self.fail(cat, "插图与图名", "；".join(fig_errs))
         else:
-            self.pass_(cat, "插图与图名", f"共 {len(fig_caps)} 处图名均位于图下、分章编号、黑体五号居中")
+            self.pass_(cat, "插图与图名", f"共 {len(fig_caps)} 处图名均位于图下、分章紧排编号+全角空格、黑体五号居中")
 
         # 表名结果
         if not tbl_caps and not data_tables:
             self.warn(cat, "表名格式与位置", "正文第3节未检测到表格与表名（若论文无表格可忽略）")
         elif data_tables and not tbl_caps:
-            self.fail(cat, "表名格式与位置", f"检测到 {len(data_tables)} 个数据表，但缺少「表 X.Y」分章编号表名")
+            self.fail(cat, "表名格式与位置", f"检测到 {len(data_tables)} 个数据表，但缺少「表X.Y」分章编号表名")
         elif tbl_cap_errs:
             self.fail(cat, "表名格式与位置", "；".join(tbl_cap_errs))
         else:
-            self.pass_(cat, "表名格式与位置", f"共 {len(tbl_caps)} 处表名均位于表上、分章编号、黑体五号居中")
+            self.pass_(cat, "表名格式与位置", f"共 {len(tbl_caps)} 处表名均位于表上、分章紧排编号+全角空格、黑体五号居中")
 
         # 三线表检查
         if not data_tables:
