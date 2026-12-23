@@ -1,2 +1,21 @@
-﻿/*.docx
+# 生成物
+/out/
+*.pdf
+!docs/*.pdf
+
+# 不提交实际论文（防止误传自己的论文）
+/*.docx
 !/examples/*.docx
+
+# Word 临时文件
+~$*.docx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统
+.DS_Store
+Thumbs.db
