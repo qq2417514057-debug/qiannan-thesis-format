@@ -74,17 +74,8 @@ cp -r .agents/skills/qiannan-thesis-format ~/.gemini/config/skills/
 
 ### 1. 生成空白合规模板
 
-python .agents\skills\qiannan-thesis-format\scripts\make_template.py `
-  -o 论文.docx `
-  --mode humanities `
-  --title "论文题目" `
-  --en-title "Thesis Title" `
-  --college 经济管理学院 --grade 2027届 `
-  --major "你的专业" --en-major "Your Major" `
-  --class-name "你的班级" `
-  --author 李四 --en-author LI Si --student-id 2023123456 `
-  --advisor 张三 --en-advisor ZHANG San --advisor-title 副教授 `
-  --date "2027 年 5 月 20 日"
+``powershell
+python .agents\skills\qiannan-thesis-format\scripts\make_template.py -o 论文.docx --mode humanities --title "论文题目" --en-title "Thesis Title" --college 经济管理学院 --grade 2027届 --major "你的专业" --en-major "Your Major" --class-name "你的班级" --author 李四 --en-author LI Si --student-id 2023123456 --advisor 张三 --en-advisor ZHANG San --advisor-title 副教授 --date "2027 年 5 月 20 日"
 
 ```
 
